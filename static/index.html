@@ -31,6 +31,9 @@
   audio { width:100%; margin-top:10px; }
   #reply { display:none; width:100%; padding:15px; font-size:17px; font-weight:700; border:0; border-radius:16px;
            background:#2b8a3e; color:#fff; cursor:pointer; }
+  .samples { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .samples button { border:1px solid var(--line); background:#fff8f0; color:var(--ink);
+                    border-radius:999px; padding:8px 13px; font-size:14px; cursor:pointer; }
   footer { color:var(--muted); font-size:13px; text-align:center; margin-top:18px; }
 </style>
 </head>
@@ -56,6 +59,7 @@
     <p class="or">— or type instead —</p>
     <textarea id="typed" rows="2" placeholder="Type a message for your family…"></textarea>
     <button id="sendText">Send as voice →</button>
+    <div class="samples" id="samples"></div>
     <p id="status"></p>
     <div id="thread"></div>
   </div>
@@ -138,6 +142,24 @@ async function deliver(text) {
   audio.play().catch(() => {});
   setStatus("Delivered ✔ Family can press play — or reply back below.");
   replyBtn.style.display = "block";
+}
+
+// One-tap sample messages, so first-time family members can try without typing
+const SAMPLES = [
+  ["🇮🇳 Hindi → Tamil", "hi-IN", "ta-IN", "माँ, मैं ठीक हूँ। मैं अगले हफ्ते घर आऊँगा।"],
+  ["🇮🇳 Tamil → Hindi", "ta-IN", "hi-IN", "சரி மகனே, சாப்பிட்டாயா? உடம்பை பார்த்துக்கோ."],
+  ["English → Hindi", "en-IN", "hi-IN", "Hello mom, I am fine. I will come home next week."]
+];
+const samplesEl = document.getElementById("samples");
+for (const [label, from, to, text] of SAMPLES) {
+  const btn = document.createElement("button");
+  btn.textContent = "Try: " + label;
+  btn.onclick = () => {
+    fromLang.value = from; toLang.value = to;
+    document.getElementById("typed").value = text;
+    setStatus("Sample ready — press “Send as voice”.");
+  };
+  samplesEl.append(btn);
 }
 
 document.getElementById("sendText").onclick = async () => {
