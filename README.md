@@ -32,11 +32,15 @@ No dependencies — Python 3 standard library only. The key stays on the
 server; the browser only talks to the three local `/api/*` routes, which
 proxy to `api.sarvam.ai`.
 
-## Verified end-to-end (24 Dec 2026)
+## Verified end-to-end (24–25 Dec 2026)
 
 - Bulbul TTS: Hindi sample voice generated (HTTP 200)
 - Saaras STT: that audio transcribed back word-for-word (HTTP 200)
 - Mayura translate: Hindi → English "Hello mom, I am good." (HTTP 200)
+- 25 Dec full round trip with AI sample voices: son speaks Hindi →
+  Saaras transcribes → Mayura translates Hindi → Tamil → Bulbul speaks
+  Tamil for mother; mother replies in Tamil → translated back to Hindi
+  voice. All 8 API calls HTTP 200.
 
 ## What's next
 
