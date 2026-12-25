@@ -32,6 +32,8 @@ def sarvam_post(path, body, content_type):
             return response.status, response.read()
     except urllib.error.HTTPError as error:
         return error.code, error.read()
+    except (urllib.error.URLError, TimeoutError):
+        return 502, b'{"error": "Sarvam API unreachable, please try again"}'
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -47,6 +49,13 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Content-Length", str(len(payload_bytes)))
         self.end_headers()
         self.wfile.write(payload_bytes)
+
+    def do_GET(self):
+        if self.path == "/healthz":
+            body = json.dumps({"ok": True, "api_key_set": bool(API_KEY)}).encode()
+            self._send_json(200, body)
+            return
+        super().do_GET()
 
     def do_POST(self):
         routes = {
