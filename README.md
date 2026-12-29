@@ -24,7 +24,8 @@ Marathi, Gujarati, Punjabi, Odia. Typing works too, for quiet rooms.
 ## Run it
 
 ```bash
-SARVAM_API_KEY=<your key from dashboard.sarvam.ai> python3 server.py
+export SARVAM_API_KEY=<your key from dashboard.sarvam.ai>
+python3 server.py
 # open http://localhost:8000
 ```
 
